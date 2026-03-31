@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Garden &#8212; Cece's Cheer-Up</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Progress Bar -->
+  <div id="prog-bar" role="navigation" aria-label="Game progress">
+    <div class="pb-inner">
+      <div class="pb-stages">
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="0"></div>
+          <span class="pb-lbl">Start</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-1"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="33"></div>
+          <span class="pb-lbl">Garden</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-2"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="66"></div>
+          <span class="pb-lbl">Quiz</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-3"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="100"></div>
+          <span class="pb-lbl">Finale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="garden-wrap">
+
+      <div class="garden-header">
+        <div class="chip" style="margin-bottom:14px;">Inspired by "Buy Yourself the Damn Flowers" by Tam Kaur</div>
+        <h1>Grow Your <span class="gtxt">Garden,</span> Cece.</h1>
+        <p style="max-width:460px; margin:10px auto 0; text-align:center; color:var(--t3);">
+          Five seeds are waiting. Click each one and watch what blooms.
+        </p>
+      </div>
+
+      <!-- Garden Ground with all 5 flower slots -->
+      <div class="garden-ground" role="main" aria-label="Interactive flower garden">
+
+        <!-- Flower 1: Pink -->
+        <div class="plant-slot" id="slot-0">
+          <button class="seed-btn" id="seed-0" onclick="growFlower(0)" data-testid="seed-0" aria-label="Click to grow flower 1"></button>
+          <div class="flower f1" id="flower-0" aria-hidden="true">
+            <div class="f-bloom">
+              <div class="f-arm" style="transform:rotate(0deg)">  <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(60deg)"> <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(120deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(180deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(240deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(300deg)"><div class="f-petal"></div></div>
+              <div class="f-center"></div>
+            </div>
+            <div class="f-stem"><div class="f-leaf fl"></div><div class="f-leaf fr"></div></div>
+          </div>
+          <div class="aff-card" id="aff-0" aria-live="polite">
+            <p>You are whole on your own. Not half of something waiting to be completed. You are a full, entire, magnificent person &mdash; exactly as you are, right now.</p>
+            <button class="aff-close" onclick="closeAff(0)" data-testid="close-aff-0">Got it &#10005;</button>
+          </div>
+        </div>
+
+        <!-- Flower 2: Lilac -->
+        <div class="plant-slot" id="slot-1">
+          <button class="seed-btn" id="seed-1" onclick="growFlower(1)" data-testid="seed-1" aria-label="Click to grow flower 2"></button>
+          <div class="flower f2" id="flower-1" aria-hidden="true">
+            <div class="f-bloom">
+              <div class="f-arm" style="transform:rotate(0deg)">  <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(60deg)"> <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(120deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(180deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(240deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(300deg)"><div class="f-petal"></div></div>
+              <div class="f-center"></div>
+            </div>
+            <div class="f-stem"><div class="f-leaf fl"></div><div class="f-leaf fr"></div></div>
+          </div>
+          <div class="aff-card" id="aff-1" aria-live="polite">
+            <p>Your feelings are valid. Every single one &mdash; the messy, inconvenient, hard-to-explain ones too. They all deserve to be felt, not dismissed, not minimized.</p>
+            <button class="aff-close" onclick="closeAff(1)" data-testid="close-aff-1">Got it &#10005;</button>
+          </div>
+        </div>
+
+        <!-- Flower 3: Peach -->
+        <div class="plant-slot" id="slot-2">
+          <button class="seed-btn" id="seed-2" onclick="growFlower(2)" data-testid="seed-2" aria-label="Click to grow flower 3"></button>
+          <div class="flower f3" id="flower-2" aria-hidden="true">
+            <div class="f-bloom">
+              <div class="f-arm" style="transform:rotate(0deg)">  <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(60deg)"> <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(120deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(180deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(240deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(300deg)"><div class="f-petal"></div></div>
+              <div class="f-center"></div>
+            </div>
+            <div class="f-stem"><div class="f-leaf fl"></div><div class="f-leaf fr"></div></div>
+          </div>
+          <div class="aff-card" id="aff-2" aria-live="polite">
+            <p>You set the standard for how people treat you. Anyone who doesn't rise to meet it is simply showing you who they are. Believe them &mdash; and protect your peace.</p>
+            <button class="aff-close" onclick="closeAff(2)" data-testid="close-aff-2">Got it &#10005;</button>
+          </div>
+        </div>
+
+        <!-- Flower 4: Rose -->
+        <div class="plant-slot" id="slot-3">
+          <button class="seed-btn" id="seed-3" onclick="growFlower(3)" data-testid="seed-3" aria-label="Click to grow flower 4"></button>
+          <div class="flower f4" id="flower-3" aria-hidden="true">
+            <div class="f-bloom">
+              <div class="f-arm" style="transform:rotate(0deg)">  <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(60deg)"> <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(120deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(180deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(240deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(300deg)"><div class="f-petal"></div></div>
+              <div class="f-center"></div>
+            </div>
+            <div class="f-stem"><div class="f-leaf fl"></div><div class="f-leaf fr"></div></div>
+          </div>
+          <div class="aff-card" id="aff-3" aria-live="polite">
+            <p>Buy yourself the damn flowers, Cece. Not when you achieve something big. Not when someone else remembers to. Right now &mdash; just because you exist, and that is more than enough.</p>
+            <button class="aff-close" onclick="closeAff(3)" data-testid="close-aff-3">Got it &#10005;</button>
+          </div>
+        </div>
+
+        <!-- Flower 5: Lavender (Hans joke) -->
+        <div class="plant-slot" id="slot-4">
+          <button class="seed-btn" id="seed-4" onclick="growFlower(4)" data-testid="seed-4" aria-label="Click to grow the final flower"></button>
+          <div class="flower f5" id="flower-4" aria-hidden="true">
+            <div class="f-bloom">
+              <div class="f-arm" style="transform:rotate(0deg)">  <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(60deg)"> <div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(120deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(180deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(240deg)"><div class="f-petal"></div></div>
+              <div class="f-arm" style="transform:rotate(300deg)"><div class="f-petal"></div></div>
+              <div class="f-center"></div>
+            </div>
+            <div class="f-stem"><div class="f-leaf fl"></div><div class="f-leaf fr"></div></div>
+          </div>
+          <div class="aff-card" id="aff-4" style="width:clamp(200px,32vw,240px);" aria-live="polite">
+            <p>You don't need anyone to buy you flowers. But it doesn't hurt to have an objectively stunning, remarkably humble, face-card-certified hb like Hans reminding you of your worth. P.S. For the past 20 years, Santa has been flooded with letters asking for a "nice, humble, amazing, tall, and fine young man." Hans has been politely declining since 2004. You're welcome, Cece.</p>
+            <button class="aff-close" onclick="closeAff(4)" data-testid="close-aff-4">Got it &#10005;</button>
+          </div>
+        </div>
+
+      </div><!-- /garden-ground -->
+
+      <div class="garden-foot">
+        <p class="garden-status" id="garden-status" aria-live="polite">Click the seeds to grow your garden</p>
+        <button
+          class="btn btn-pink"
+          id="garden-continue"
+          onclick="continueToQuiz()"
+          data-testid="garden-continue-btn"
+          aria-label="Continue to the quiz"
+        >
+          Continue to the Quiz &#8594;
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./state.js"></script>
+  <script>
+    var grownCount = 0;
+    var TOTAL = 5;
+    var closedCount = 0;
+
+    function growFlower(n) {
+      var seed   = document.getElementById('seed-' + n);
+      var flower = document.getElementById('flower-' + n);
+
+      if (seed.classList.contains('gone')) return;
+
+      seed.classList.add('gone');
+      flower.classList.add('grown');
+      flower.removeAttribute('aria-hidden');
+
+      grownCount++;
+      updateStatus();
+
+      // Show affirmation card after petals fully bloom
+      setTimeout(function() {
+        var aff = document.getElementById('aff-' + n);
+        aff.classList.add('show');
+      }, 1700);
+    }
+
+    function closeAff(n) {
+      document.getElementById('aff-' + n).classList.remove('show');
+      closedCount++;
+
+      if (grownCount >= TOTAL) {
+        document.getElementById('garden-continue').classList.add('show');
+      }
+    }
+
+    function updateStatus() {
+      var status    = document.getElementById('garden-status');
+      var remaining = TOTAL - grownCount;
+
+      if (remaining > 0) {
+        status.textContent = remaining === 1
+          ? 'One more seed left...'
+          : remaining + ' seeds left to grow';
+      } else {
+        status.textContent = 'Your garden is in full bloom. You are the garden, Cece.';
+        status.style.color = 'var(--pink-d)';
+        status.style.animationPlayState = 'paused';
+        status.style.opacity = '1';
+        // Auto-show continue button even if cards not closed yet
+        setTimeout(function() {
+          document.getElementById('garden-continue').classList.add('show');
+        }, 2400);
+      }
+    }
+
+    function continueToQuiz() {
+      GameState.setProgress(33);
+      goTo('./page2_attached.html');
+    }
+  </script>
+</body>
+</html>

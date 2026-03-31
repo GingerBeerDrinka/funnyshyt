@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Cece — From Hans &#9825;</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Progress Bar -->
+  <div id="prog-bar" role="navigation" aria-label="Game progress">
+    <div class="pb-inner">
+      <div class="pb-stages">
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="0"></div>
+          <span class="pb-lbl">Start</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-1"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="33"></div>
+          <span class="pb-lbl">Garden</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-2"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="66"></div>
+          <span class="pb-lbl">Quiz</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-3"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="100"></div>
+          <span class="pb-lbl">Finale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+
+    <!-- Scene 1: The Envelope -->
+    <div class="scene" id="scene-env">
+      <div class="welcome-wrap">
+        <div class="chip">A little something for you</div>
+        <h1>Hey, <span class="gtxt">Cece.</span></h1>
+        <p style="color:var(--t3); font-size:0.82rem; font-style:italic; margin:0;">from someone with a very good face card</p>
+
+        <!-- Pure CSS Envelope -->
+        <div
+          class="env-art"
+          id="env"
+          onclick="openEnvelope()"
+          data-testid="envelope-click"
+          role="button"
+          tabindex="0"
+          aria-label="Click to open your letter from Hans"
+        >
+          <div class="env-body">
+            <div class="env-fold-l"></div>
+            <div class="env-fold-r"></div>
+            <div class="env-fold-b"></div>
+          </div>
+          <div class="env-flap" id="env-flap">
+            <div class="env-seal" id="env-seal">&#9825;</div>
+          </div>
+        </div>
+
+        <p class="hint-pulse" id="hint-txt">Click the envelope to open it</p>
+      </div>
+    </div>
+
+    <!-- Scene 2: The Letter (hidden until envelope opened) -->
+    <div class="scene hidden" id="scene-letter">
+      <div class="letter-card card" role="main" aria-live="polite">
+        <div class="letter-meta">
+          <span>To: Hannah </span>
+          <span style="font-style:italic;">From: Hans (yes, your handsome hb)</span>
+        </div>
+
+        <h1>Hey Cece! <span class="gtxt">&#9825;</span></h1>
+
+        <p>Your hb Hans &mdash; the one you so accurately described as having "a really good face card" &mdash; put down his very busy schedule of receiving compliments and built you something.</p>
+
+        <p>This is your official, certified cheer-up simulator. Four pages of real talk, a garden to grow, a little quiz, and a grand finale. All engineered with genuine care and, objectively, an excellent face.</p>
+
+        <p>You're going through it right now. That's okay. But first &mdash; you need to know just how amazing you actually are. Your hb's got you.</p>
+
+        <div class="hans-note">
+          You're welcome for having such a nice, handsome, humble, and amazing hb. Just your daily reminder that this kind of greatness is rare. &mdash; Hans
+        </div>
+
+        <div class="actions">
+          <button
+            class="btn btn-pink"
+            onclick="startGame()"
+            data-testid="start-btn"
+          >
+            I'm Ready &#8594;
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="./state.js"></script>
+  <script>
+    var envOpened = false;
+
+    function openEnvelope() {
+      if (envOpened) return;
+      envOpened = true;
+
+      var env  = document.getElementById('env');
+      var hint = document.getElementById('hint-txt');
+
+      env.classList.add('opened');
+      hint.style.opacity = '0';
+
+      // After the flap animation, swap scenes
+      setTimeout(function() {
+        document.getElementById('scene-env').classList.add('hidden');
+        document.getElementById('scene-letter').classList.remove('hidden');
+      }, 950);
+    }
+
+    function startGame() {
+      GameState.setProgress(5);
+      goTo('./page1_flowers.html');
+    }
+
+    // Keyboard support for envelope
+    document.getElementById('env').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>

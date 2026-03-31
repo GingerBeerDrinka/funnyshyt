@@ -1,0 +1,200 @@
+
+Action: file_editor create /app/frontend/public/hannah/page2_attached.html --file-text "<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Girl Simulator &#8212; Cece</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Progress Bar -->
+  <div id="prog-bar" role="navigation" aria-label="Game progress">
+    <div class="pb-inner">
+      <div class="pb-stages">
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="0"></div>
+          <span class="pb-lbl">Start</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-1"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="33"></div>
+          <span class="pb-lbl">Garden</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-2"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="66"></div>
+          <span class="pb-lbl">Quiz</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-3"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="100"></div>
+          <span class="pb-lbl">Finale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="quiz-wrap">
+
+      <div class="quiz-header">
+        <div class="chip" style="margin-bottom:12px;">Let's see if you have actually read any of the books</div>
+        <h1>The <span class="gtxt">Secure Girl</span> TEST</h1>
+        <p style="max-width:460px; margin:8px auto 0; text-align:center; color:var(--t3);">
+          Three scenarios. Find the secure response in each one, Cece.
+        </p>
+      </div>
+
+      <!-- Scenario 1 -->
+      <div class="scenario-block active" id="s-0" role="main">
+        <div class="card scenario-card">
+          <p class="scenario-label">Scenario 1 of 3</p>
+          <h2>You sent a text and haven't heard back in 3 hours. You&hellip;</h2>
+          <div class="options-list" role="group" aria-label="Answer options">
+            <button class="opt-btn" onclick="pick(0, 0, false)" data-testid="s0-opt-a" aria-label="Option A">
+              <span class="opt-ltr">A</span>
+              <span class="opt-txt">Spiral. Check your phone every 4 minutes. Reread what you sent 14 times. Wonder if the period at the end came across too aggressive.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(0, 1, false)" data-testid="s0-opt-b" aria-label="Option B">
+              <span class="opt-ltr">B</span>
+              <span class="opt-txt">Send two follow-up texts "just to clarify." Actually, maybe three.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(0, 2, true)" data-testid="s0-opt-c" aria-label="Option C">
+              <span class="opt-ltr">C</span>
+              <span class="opt-txt">Put the phone down, get a snack, and trust that a worthy person will respond when they can. Your peace is not held hostage by someone's read receipt.</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-0" aria-live="polite"></div>
+          <div class="quiz-next" id="next-0">
+            <button class="btn btn-pink" onclick="advance(0)" data-testid="s0-next-btn">Next Scenario &#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 2 -->
+      <div class="scenario-block" id="s-1">
+        <div class="card scenario-card">
+          <p class="scenario-label">Scenario 2 of 3</p>
+          <h2>Someone you like is fully attentive one day, completely distant the next. You&hellip;</h2>
+          <div class="options-list" role="group" aria-label="Answer options">
+            <button class="opt-btn" onclick="pick(1, 0, false)" data-testid="s1-opt-a" aria-label="Option A">
+              <span class="opt-ltr">A</span>
+              <span class="opt-txt">Make excuses for them. They're probably just stressed. You stay available for whenever they resurface.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(1, 1, false)" data-testid="s1-opt-b" aria-label="Option B">
+              <span class="opt-ltr">B</span>
+              <span class="opt-txt">Try even harder to win their consistent attention. If you just show up more, maybe it'll click.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(1, 2, true)" data-testid="s1-opt-c" aria-label="Option C">
+              <span class="opt-ltr">C</span>
+              <span class="opt-txt">Recognize the pattern. Steady love doesn't feel like a guessing game &mdash; and you deserve someone who makes you feel chosen, not confused.</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-1" aria-live="polite"></div>
+          <div class="quiz-next" id="next-1">
+            <button class="btn btn-pink" onclick="advance(1)" data-testid="s1-next-btn">Next Scenario &#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 3 -->
+      <div class="scenario-block" id="s-2">
+        <div class="card scenario-card">
+          <p class="scenario-label">Scenario 3 of 3</p>
+          <h2>You've been emotionally drained trying to figure out where you stand with someone. You&hellip;</h2>
+          <div class="options-list" role="group" aria-label="Answer options">
+            <button class="opt-btn" onclick="pick(2, 0, false)" data-testid="s2-opt-a" aria-label="Option A">
+              <span class="opt-ltr">A</span>
+              <span class="opt-txt">Give it more time. Vulnerability takes patience, and maybe they just need more of yours.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(2, 1, false)" data-testid="s2-opt-b" aria-label="Option B">
+              <span class="opt-ltr">B</span>
+              <span class="opt-txt">Keep being extra available so they feel comfortable enough to open up eventually. You can handle it.</span>
+            </button>
+            <button class="opt-btn" onclick="pick(2, 2, true)" data-testid="s2-opt-c" aria-label="Option C">
+              <span class="opt-ltr">C</span>
+              <span class="opt-txt">Choose your peace. Your emotional energy is precious &mdash; it belongs with people who are clear about wanting you in their life, not people you have to decode.</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-2" aria-live="polite"></div>
+          <div class="quiz-next" id="next-2">
+            <button class="btn btn-pink" onclick="finishQuiz()" data-testid="s2-finish-btn">To the Hall of Fame &#8594;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./state.js"></script>
+  <script>
+    var CORRECT = [
+      'SECURE QUEEN! Your peace doesn\'t depend on their response time. A worthy person responds. Hans would like to add that he texts back in under 5 minutes because he\'s simply built different. Moving on.',
+      'YES! Inconsistency is information, not mystery. The right person will make you feel chosen &mdash; not constantly wondering if you did something wrong. You deserve steady.',
+      'That\'s it. That is the whole thing right there. Choose people who choose you back, Cece. Honestly Hans is so proud of you right now he almost said something humble. Almost.'
+    ];
+
+    var WRONG = [
+      'That\'s the anxious spiral talking, sis. You deserve consistency &mdash; not anxiety over a read receipt. Your peace comes first. Give it another go!',
+      'Hot and cold is a weather pattern, not a personality. Recognizing avoidant patterns is how you protect your peace. You\'ve got this &mdash; try again!',
+      'Your energy is not a charity, Cece. Spend it on people who spend theirs on you without being asked. You know the right answer &mdash; try again!'
+    ];
+
+    function pick(scenarioIdx, optionIdx, isCorrect) {
+      var block = document.getElementById('s-' + scenarioIdx);
+      var opts  = block.querySelectorAll('.opt-btn');
+      var fb    = document.getElementById('fb-' + scenarioIdx);
+      var nxt   = document.getElementById('next-' + scenarioIdx);
+
+      if (isCorrect) {
+        // Lock all options
+        opts.forEach(function(o) { o.disabled = true; });
+        opts[optionIdx].classList.add('correct');
+
+        fb.innerHTML = CORRECT[scenarioIdx];
+        fb.className = 'quiz-feedback f-ok show';
+
+        setTimeout(function() { nxt.classList.add('show'); }, 500);
+
+      } else {
+        opts[optionIdx].classList.add('wrong');
+        opts[optionIdx].disabled = true;
+
+        fb.innerHTML = WRONG[scenarioIdx];
+        fb.className = 'quiz-feedback f-err show';
+
+        // Reset wrong answer after 2.2s
+        setTimeout(function() {
+          opts[optionIdx].classList.remove('wrong');
+          opts[optionIdx].disabled = false;
+          fb.classList.remove('show', 'f-err');
+          setTimeout(function() { fb.innerHTML = ''; }, 350);
+        }, 2200);
+      }
+    }
+
+    function advance(fromIdx) {
+      var current = document.getElementById('s-' + fromIdx);
+      var next    = document.getElementById('s-' + (fromIdx + 1));
+
+      current.classList.add('leaving');
+
+      setTimeout(function() {
+        current.classList.remove('active', 'leaving');
+        next.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 360);
+    }
+
+    function finishQuiz() {
+      GameState.setProgress(66);
+      goTo('./finale.html');
+    }
+  </script>
+</body>
+</html>
+"
+Observation: Create successful: /app/frontend/public/hannah/page2_attached.html

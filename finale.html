@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hall of Fame &#8212; Cece</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Progress Bar -->
+  <div id="prog-bar" role="navigation" aria-label="Game progress">
+    <div class="pb-inner">
+      <div class="pb-stages">
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="0"></div>
+          <span class="pb-lbl">Start</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-1"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="33"></div>
+          <span class="pb-lbl">Garden</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-2"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="66"></div>
+          <span class="pb-lbl">Quiz</span>
+        </div>
+        <div class="pb-line"><div class="pb-line-fill" id="lf-3"></div></div>
+        <div class="pb-stage">
+          <div class="pb-node" data-milestone="100"></div>
+          <span class="pb-lbl">Finale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap" role="main">
+    <div class="finale-wrap">
+
+      <!-- Pure CSS Trophy (Glowing) -->
+      <div class="trophy" aria-hidden="true">
+        <div class="trophy-cup"></div>
+        <div class="trophy-stem"></div>
+        <div class="trophy-base"></div>
+      </div>
+
+      <!-- Hall of Fame Card -->
+      <div class="card finale-card">
+        <h1 class="gtxt">Hannah</h1>
+        <p class="finale-subtitle">Certified That Girl &mdash; Secure Attachment: Fully Unlocked</p>
+
+        <p>Let's be real for a second. You've been going through it &mdash; and that's okay. Life gets heavy sometimes. The fact that you're still here, still feeling things, still being <em>you</em>? That's not weakness. That is strength.</p>
+
+        <ul class="finale-list" aria-label="A list of things that are true about you">
+          <li><span class="q-dot"></span>Worthy of love that is consistent, clear, and uncomplicated</li>
+          <li><span class="q-dot"></span>Strong enough to get through this rough patch &mdash; you always do</li>
+          <li><span class="q-dot"></span>Independent enough to bloom on your own, because you are the garden</li>
+          <li><span class="q-dot"></span>Fun enough to spend 10 minutes on a silly website your bestie built</li>
+          <li><span class="q-dot"></span>Lucky enough to have a hb whose swag, tall, amazing and fine asf if I say so myself</li>
+        </ul>
+
+        <p class="finale-msg">
+          Remember: "Buy yourself the damn flowers" isn't just a quote &mdash; it's a lifestyle. Your feelings are valid. Your worth is not up for debate. And you <em>will</em> get through this rough patch.
+          <br><br>
+          Love you, Cece.
+        </p>
+
+        <div class="hans-note">
+          For the past 20 years, I have had to fight Santa since all the girls are asking for a nice, humble, amazing, tall, and fine young man. It's exhausting being this wanted, but I do it for my hg Cece. You're welcome. &mdash; Hans (Face Card Certified, 2004&ndash;Present)
+        </div>
+
+        <div class="finale-actions">
+          <button
+            class="btn btn-pink"
+            onclick="restartGame()"
+            data-testid="restart-btn"
+            aria-label="Play the game again"
+          >
+            Play Again
+          </button>
+          <button
+            class="btn btn-ghost"
+            onclick="closeWindow()"
+            data-testid="close-btn"
+            aria-label="Close the game"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./state.js"></script>
+  <script>
+    // Progress hits 100 on arrival
+    GameState.setProgress(100);
+
+    // Confetti rain
+    function spawnConfetti() {
+      var colors = [
+        '#FFB5A7', '#D5B8FF', '#FFE566',
+        '#B5E4CA', '#FDE2E4', '#FFFFFF',
+        '#FFD0E8', '#C8F0DC'
+      ];
+
+      for (var i = 0; i < 70; i++) {
+        var el = document.createElement('div');
+        el.className = 'confetti';
+        var s = 6 + Math.random() * 9;
+        el.style.cssText = [
+          'left:' + (Math.random() * 100) + 'vw',
+          'width:' + s + 'px',
+          'height:' + (s + Math.random() * 6) + 'px',
+          'border-radius:' + (Math.random() > 0.5 ? '50%' : '2px'),
+          'background:' + colors[Math.floor(Math.random() * colors.length)],
+          '--dur:' + (2.5 + Math.random() * 3) + 's',
+          '--delay:' + (Math.random() * 4) + 's',
+          'transform:rotate(' + (Math.random() * 360) + 'deg)',
+        ].join(';');
+        document.body.appendChild(el);
+      }
+    }
+
+    function restartGame() {
+      GameState.reset();
+      goTo('./index.html');
+    }
+
+    function closeWindow() {
+      window.close();
+      // Fallback if window.close() doesn't work (blocked by browser)
+      setTimeout(function() { goTo('./index.html'); }, 300);
+    }
+
+    // Kick off confetti on load
+    document.addEventListener('DOMContentLoaded', function() {
+      spawnConfetti();
+    });
+  </script>
+</body>
+</html>
